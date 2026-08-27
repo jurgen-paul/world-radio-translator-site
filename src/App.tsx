@@ -1378,7 +1378,7 @@ export default function App() {
       </main>
 
       {/* Floating Sticky global audio streamer controls */}
-      <footer className="sticky bottom-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur shadow-2xl">
+      <footer className="relative md:sticky md:bottom-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur shadow-2xl">
         <AudioPlayer
           station={activeStation}
           isPlaying={isPlaying}

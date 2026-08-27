@@ -776,18 +776,20 @@ export default function App() {
               <Globe className="w-5 h-5 animate-pulse" />
             </div>
             <div>
-              <h1 className="font-display font-extrabold text-base tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                <span>World Radio Translator</span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-semibold border border-emerald-500/20">
-                  Firebase Sync Active
-                </span>
+              <h1 className="font-display font-extrabold text-base tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <span>World Radio <span className="text-emerald-500">Translator</span></span>
               </h1>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
-                Global Airwaves Scanner & Real-time Live Translation
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-sans tracking-wide">
+                Listen beyond borders.
               </p>
             </div>
           </div>
 
+          <nav className="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-500 dark:text-slate-400" aria-label="Primary navigation">
+            <a href="#how-it-works" className="hover:text-emerald-500 transition-colors">How it works</a>
+            <a href="#features" className="hover:text-emerald-500 transition-colors">Why it works</a>
+            <a href="#explorer" className="hover:text-emerald-500 transition-colors">Open explorer</a>
+          </nav>
           {/* Firebase Authentication Controls */}
           <div className="flex items-center gap-2 self-end sm:self-auto">
             {currentUser ? (
@@ -836,6 +838,97 @@ export default function App() {
         </div>
       </header>
       
+      {/* Brand-led conversion hero */}
+      <section id="top" className="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-[#f7faf8] dark:bg-[#071311]">
+        <div className="hero-grid absolute inset-0 opacity-70 dark:opacity-50" aria-hidden="true" />
+        <div className="hero-glow absolute -right-32 -top-32 h-96 w-96 rounded-full bg-emerald-400/20 blur-3xl" aria-hidden="true" />
+        <div className="hero-glow absolute -bottom-48 left-1/3 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
+          <div className="grid lg:grid-cols-[1.08fr_.92fr] items-center gap-12 lg:gap-20">
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-white/70 dark:bg-slate-900/50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400 shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Live from everywhere
+              </div>
+              <h2 className="mt-6 max-w-3xl font-display text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
+                Turn the world’s airwaves into <span className="text-emerald-500">your language.</span>
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300 md:text-lg">
+                Listen to live radio from thousands of stations worldwide and follow the conversation in real time with an AI translator built for the open web.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="#explorer" className="group inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-400 active:scale-[0.98]">
+                  Explore live radio
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+                <a href="#how-it-works" className="inline-flex items-center justify-center rounded-xl border border-slate-300/80 bg-white/60 px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:text-emerald-400">
+                  See how it works
+                </a>
+              </div>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200/80 pt-5 text-xs font-semibold text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                <span className="inline-flex items-center gap-2"><Globe className="h-4 w-4 text-emerald-500" /> Thousands of stations</span>
+                <span className="inline-flex items-center gap-2"><Languages className="h-4 w-4 text-cyan-500" /> Real-time translation</span>
+                <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 text-amber-500" /> Favorites that sync</span>
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.1 }} className="relative">
+              <div className="absolute -inset-3 rounded-[2rem] border border-emerald-500/10 bg-emerald-500/5 blur-sm" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-800/10 bg-[#0b1d1b] p-5 text-white shadow-2xl shadow-emerald-950/20 dark:border-emerald-300/10">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400 text-[#0b1d1b]"><Radio className="h-5 w-5" /></div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">Now tuning in</p>
+                      <p className="mt-1 font-display text-lg font-semibold">Radio France · Paris</p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live</span>
+                </div>
+                <div className="relative mt-5 overflow-hidden rounded-2xl border border-white/10 bg-[#102b28] p-5">
+                  <div className="signal-line absolute inset-x-0 top-1/2 h-px bg-emerald-300/20" aria-hidden="true" />
+                  <div className="flex h-28 items-center justify-center gap-1.5 text-emerald-300" aria-label="Live audio visualizer">
+                    {Array.from({ length: 28 }).map((_, index) => <span key={index} className="hero-wave-bar" style={{ height: `${20 + ((index * 17) % 68)}%`, animationDelay: `${index * 0.035}s` }} />)}
+                  </div>
+                  <div className="mt-4 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-white/45"><span>02:18:42</span><span>128 kbps · Stereo</span></div>
+                </div>
+                <div className="mt-4 grid grid-cols-[1fr_auto] gap-3">
+                  <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/40">Hearing · Français</p>
+                    <p className="mt-2 text-sm italic leading-6 text-white/65">“La ville se réveille au rythme…”</p>
+                  </div>
+                  <div className="flex items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3"><Languages className="h-5 w-5 text-emerald-300" /></div>
+                </div>
+                <div className="mt-3 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-emerald-300/70">Translated · English</p>
+                  <p className="mt-2 text-sm italic leading-6 text-emerald-100">“The city wakes to the rhythm…”</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          <div id="features" className="mt-16 grid gap-3 border-t border-slate-200/80 pt-6 dark:border-slate-800 sm:grid-cols-3">
+            <div className="rounded-2xl p-4 transition-colors hover:bg-white/70 dark:hover:bg-slate-900/50"><p className="text-sm font-bold text-slate-900 dark:text-white">Hear the signal</p><p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">Browse by country, language, or genre and press play.</p></div>
+            <div className="rounded-2xl p-4 transition-colors hover:bg-white/70 dark:hover:bg-slate-900/50"><p className="text-sm font-bold text-slate-900 dark:text-white">Understand in motion</p><p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">Live speech becomes readable context while the broadcast continues.</p></div>
+            <div className="rounded-2xl p-4 transition-colors hover:bg-white/70 dark:hover:bg-slate-900/50"><p className="text-sm font-bold text-slate-900 dark:text-white">Keep your discoveries</p><p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">Save favorite stations and revisit the conversations worth keeping.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="border-b border-slate-200/70 bg-white py-14 dark:border-slate-800/70 dark:bg-slate-950" aria-labelledby="how-it-works-title">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <div className="max-w-xl">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400">The loop is simple</p>
+            <h2 id="how-it-works-title" className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em] text-slate-950 dark:text-white md:text-4xl">A better way to stay curious.</h2>
+          </div>
+          <div className="mt-9 grid gap-8 md:grid-cols-3">
+            <div className="relative border-t border-slate-200 pt-4 dark:border-slate-800"><span className="font-mono text-xs font-bold text-emerald-500">01</span><h3 className="mt-5 text-base font-bold text-slate-900 dark:text-white">Find your frequency</h3><p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Choose a country, city, language, or genre to surface a new corner of the broadcast map.</p></div>
+            <div className="relative border-t border-slate-200 pt-4 dark:border-slate-800"><span className="font-mono text-xs font-bold text-cyan-500">02</span><h3 className="mt-5 text-base font-bold text-slate-900 dark:text-white">Listen with context</h3><p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Play the live stream and let real-time translation turn unfamiliar speech into a conversation you can follow.</p></div>
+            <div className="relative border-t border-slate-200 pt-4 dark:border-slate-800"><span className="font-mono text-xs font-bold text-amber-500">03</span><h3 className="mt-5 text-base font-bold text-slate-900 dark:text-white">Save what matters</h3><p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Favorite stations and keep the transcripts that make you want to come back for another listen.</p></div>
+          </div>
+        </div>
+      </section>
+
       {/* Absolute Unobtrusive Floating Dark Mode Toggle */}
       <button
         onClick={toggleDarkMode}
@@ -847,7 +940,7 @@ export default function App() {
 
 
       {/* Main Content Workspace Layout */}
-      <main className="flex-1 flex flex-col lg:flex-row min-h-[calc(100vh-80px)]">
+      <main id="explorer" className="scroll-mt-24 flex-1 flex flex-col lg:flex-row min-h-[calc(100vh-80px)]">
         
         {/* Left Section: Map pane & Channel Bento Selector */}
         <div className="flex-1 p-4 md:p-5 flex flex-col gap-4 lg:gap-5 w-full max-w-7xl mx-auto">

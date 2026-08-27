@@ -79,7 +79,61 @@ body {
 
 .dark select option,
 .dark option {
-  background-color: #1e293b !important; /* dark gray/slate-800 background */
+  background-color: #1e293b !important; /* dark gray/slate-800 */
   color: #ffffff !important; /* crisp high-contrast white text */
+}
+
+/* Landing page visual system */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.25);
+  color: #052e24;
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(16, 185, 129, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+}
+
+.hero-wave-bar {
+  width: 4px;
+  min-height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(to top, #34d399, #a7f3d0);
+  transform-origin: center;
+  animation: heroWave 1.35s var(--ease-out) infinite alternate;
+  opacity: 0.9;
+}
+
+.hero-wave-bar:nth-child(3n) {
+  background: linear-gradient(to top, #22d3ee, #a5f3fc);
+}
+
+.signal-line {
+  animation: signalScan 2.4s linear infinite;
+}
+
+@keyframes heroWave {
+  from { transform: scaleY(0.35); opacity: 0.5; }
+  to { transform: scaleY(1.12); opacity: 1; }
+}
+
+@keyframes signalScan {
+  from { transform: translateY(-34px); opacity: 0; }
+  25% { opacity: 1; }
+  to { transform: translateY(34px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-wave-bar, .signal-line { animation: none; }
 }
 
